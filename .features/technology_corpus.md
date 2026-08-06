@@ -16,7 +16,22 @@
 > captured now so the corpus is ingested once. No new tab, no new job type.
 >
 > **Branch:** `epic/technology-corpus` off `main`.
-> **Status: Phases 0–2 DONE (2026-07-16). Phases 3–6 remain.**
+> **Status: Phases 0–3 DONE (2026-07-16). Phases 4–6 remain.**
+>
+> **Phase 3 (index integration) DONE.** `builder.build_index` now takes a list of
+> `Source`s; the LRR and tech corpora share ONE index (`core/data/index/ti_fts.sqlite3`,
+> renamed from `lrr_fts.sqlite3`). Tech records become `kind="technology"` chunks
+> whose `rule_id`/`topic` is the tech name and whose text carries colour +
+> prerequisites + card text (stats included for unit upgrades), so a named-tech or
+> stat question retrieves the right chunk. `build_rules_index` builds both corpora;
+> `rules_search` labels hits TECH/LRR. Verified: 759 chunks (500 rule + 101
+> topic_intro + 158 technology); "gravity drive" and "carrier II capacity" return
+> the right tech as top hit. **The plan's key risk is cleared**:
+> `test_tech_retrieval.py` asserts LRR golden recall@8 still clears its 0.97 floor
+> on the *combined* index, so the ~160 added chunks did not degrade rules
+> retrieval. Because retrieval is generic, tech now flows into Rules Q&A answers as
+> grounding passages already — Phase 4 is the prompt/citation polish (tech names as
+> citations, DS copy), not the grounding itself.
 >
 > Landed: `scripts/ingest_tech.py` (5 page-family parsers + assembler +
 > validation), the vendored corpus `core/data/source/tech/ti_technologies.json`

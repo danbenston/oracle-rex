@@ -18,13 +18,31 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .aliases import expand_terms
-from .builder import build_index
+from .builder import Source, build_index, _lrr_chunks, _tech_chunks
 
 _CORE_DIR = Path(__file__).resolve().parents[2]  # rules_index -> service -> core
 SOURCE_PATH = _CORE_DIR / "data" / "source" / "lrr" / "lrr_rules.json"
-INDEX_PATH = _CORE_DIR / "data" / "index" / "lrr_fts.sqlite3"
+TECH_SOURCE_PATH = _CORE_DIR / "data" / "source" / "tech" / "ti_technologies.json"
+# One index over both corpora (see builder.py). Named neutrally, not "lrr_", now
+# that it also holds technology chunks. Gitignored — a deploy build artifact.
+INDEX_PATH = _CORE_DIR / "data" / "index" / "ti_fts.sqlite3"
 
 DEFAULT_K = 8
+
+
+def lrr_source(path=SOURCE_PATH) -> Source:
+    """The Living Rules Reference corpus as an index source."""
+    return Source(path=Path(path), loader=_lrr_chunks, label="lrr")
+
+
+def tech_source(path=TECH_SOURCE_PATH) -> Source:
+    """The technology corpus as an index source."""
+    return Source(path=Path(path), loader=_tech_chunks, label="tech")
+
+
+def default_sources() -> list[Source]:
+    """Every corpus the production index is built from: rules + technology."""
+    return [lrr_source(), tech_source()]
 
 # BM25 column weights (topic, text). A topic-name match is a strong signal for
 # short questions ("nebula?", "what is capacity?"), so topic is weighted well
@@ -128,7 +146,12 @@ __all__ = [
     "RetrievedRule",
     "RulesIndexError",
     "build_index",
+    "Source",
+    "lrr_source",
+    "tech_source",
+    "default_sources",
     "SOURCE_PATH",
+    "TECH_SOURCE_PATH",
     "INDEX_PATH",
     "DEFAULT_K",
 ]

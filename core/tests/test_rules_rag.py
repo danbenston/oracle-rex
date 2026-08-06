@@ -213,8 +213,8 @@ class RulesRagServiceTests(SimpleTestCase):
 
         tmp = tempfile.mkdtemp(prefix="rag-int-")
         try:
-            idx = Path(tmp) / "lrr.sqlite3"
-            rules_index.build_index(rules_index.SOURCE_PATH, idx)
+            idx = Path(tmp) / "ti_fts.sqlite3"
+            rules_index.build_index([rules_index.lrr_source()], idx)
             with patch.object(config, "RULES_RAG_ENABLED", True), \
                     patch.object(rules_index, "INDEX_PATH", idx):
                 passages = service._retrieve_rules_passages("can I retreat with no ships left?")

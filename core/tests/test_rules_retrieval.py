@@ -23,7 +23,7 @@ from pathlib import Path
 
 from django.test import SimpleTestCase
 
-from core.service.rules_index import SOURCE_PATH, build_index, retrieve
+from core.service.rules_index import SOURCE_PATH, build_index, lrr_source, retrieve
 
 _DATA_DIR = SOURCE_PATH.parents[2]  # .../core/data
 GOLDEN_PATH = _DATA_DIR / "eval" / "rules_golden.json"
@@ -43,8 +43,11 @@ class RulesRetrievalEvalTests(SimpleTestCase):
     def setUpClass(cls):
         super().setUpClass()
         cls._tmp = tempfile.mkdtemp(prefix="rules-eval-")
-        cls.index_path = Path(cls._tmp) / "lrr_fts.sqlite3"
-        build_index(SOURCE_PATH, cls.index_path)
+        cls.index_path = Path(cls._tmp) / "ti_fts.sqlite3"
+        # LRR-only index on purpose: this is the pure retrieval-quality gate over
+        # the LRR corpus and aliases. The combined (rules + tech) index is
+        # exercised separately in test_tech_retrieval.py.
+        build_index([lrr_source()], cls.index_path)
 
         golden = json.loads(GOLDEN_PATH.read_text(encoding="utf-8"))
         cls.cases = golden["cases"]

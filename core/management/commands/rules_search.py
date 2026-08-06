@@ -41,7 +41,8 @@ class Command(BaseCommand):
             return
 
         for rank, r in enumerate(results, 1):
-            head = f"{rank:>2}. [{r.score:6.2f}] LRR {r.rule_id} — {r.topic}"
+            tag = "TECH" if r.kind == "technology" else "LRR"
+            head = f"{rank:>2}. [{r.score:6.2f}] {tag} {r.rule_id} — {r.topic}"
             self.stdout.write(self.style.SUCCESS(head))
             body = r.text if options["full"] else textwrap.shorten(r.text, width=160, placeholder=" …")
             for line in textwrap.wrap(body, width=88):
