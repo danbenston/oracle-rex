@@ -1,0 +1,1406 @@
+{
+  "_provenance": {
+    "source": "AsyncTI4 map generator bot — technologies data (pok.json + ds.json)",
+    "source_url": "https://github.com/AsyncTI4/TI4_map_generator_bot/tree/master/src/main/resources/data/technologies",
+    "retrieved": "2026-08-06",
+    "purpose": "Independent cross-check reference for core/tests/test_tech_crosscheck.py. NOT product data; a second, independently-maintained community dataset used to audit our wiki-derived corpus. Prerequisite colours are encoded in the requirements field: G=biotic, B=propulsion, Y=cybernetic, R=warfare.",
+    "note": "Compact extract (name/types/requirements/source/faction only); junk placeholder rows removed. Attribution retained per the AsyncTI4 project."
+  },
+  "technologies": [
+    {
+      "name": "AI Development Algorithm",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": null,
+      "source": "pok",
+      "faction": null
+    },
+    {
+      "name": "ATS Armaments",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "RR",
+      "source": "ds",
+      "faction": "lanefir"
+    },
+    {
+      "name": "Advanced Carrier II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "BB",
+      "source": "base",
+      "faction": "sol"
+    },
+    {
+      "name": "Aegis II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "BBY",
+      "source": "ds",
+      "faction": "dihmohn"
+    },
+    {
+      "name": "Aerie Hololattice",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "Y",
+      "source": "pok",
+      "faction": "argent"
+    },
+    {
+      "name": "Aetherstream",
+      "types": [
+        "PROPULSION"
+      ],
+      "requirements": "BB",
+      "source": "pok",
+      "faction": "empyrean"
+    },
+    {
+      "name": "Agency Supply Network",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YY",
+      "source": "pok",
+      "faction": "keleres"
+    },
+    {
+      "name": "Antimass Deflectors",
+      "types": [
+        "PROPULSION"
+      ],
+      "requirements": null,
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Applied Biothermics",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "GG",
+      "source": "ds",
+      "faction": "kolume"
+    },
+    {
+      "name": "Assault Cannon",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "RRR",
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Bio-Stims",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "G",
+      "source": "pok",
+      "faction": null
+    },
+    {
+      "name": "Bioplasmosis",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "GG",
+      "source": "base",
+      "faction": "arborec"
+    },
+    {
+      "name": "Blackmail Programs",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "GG",
+      "source": "ds",
+      "faction": "florzen"
+    },
+    {
+      "name": "Blockade Runner II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "RR",
+      "source": "ds",
+      "faction": "tnelis"
+    },
+    {
+      "name": "Broker Network",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "G",
+      "source": "ds",
+      "faction": "bentor"
+    },
+    {
+      "name": "Brood Pod",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "RR",
+      "source": "ds",
+      "faction": "cheiran"
+    },
+    {
+      "name": "Carrier II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "BB",
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Chaos Mapping",
+      "types": [
+        "PROPULSION"
+      ],
+      "requirements": "B",
+      "source": "base",
+      "faction": "saar"
+    },
+    {
+      "name": "Chitin Hulk II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "BBY",
+      "source": "ds",
+      "faction": "cheiran"
+    },
+    {
+      "name": "Combat Transport II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "BB",
+      "source": "ds",
+      "faction": "ghemina"
+    },
+    {
+      "name": "Contractual Obligations",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YY",
+      "source": "ds",
+      "faction": "rohdhna"
+    },
+    {
+      "name": "Corsair II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "BG",
+      "source": "ds",
+      "faction": "florzen"
+    },
+    {
+      "name": "Covert Strike Teams",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YY",
+      "source": "ds",
+      "faction": "freesystems"
+    },
+    {
+      "name": "Crimson Legionnaire II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "GG",
+      "source": "pok",
+      "faction": "mahact"
+    },
+    {
+      "name": "Cruiser II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "GYR",
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Dacxive Animators",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "G",
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Daedalon Flight System",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "Y",
+      "source": "ds",
+      "faction": "tnelis"
+    },
+    {
+      "name": "Dark Energy Tap",
+      "types": [
+        "PROPULSION"
+      ],
+      "requirements": null,
+      "source": "pok",
+      "faction": null
+    },
+    {
+      "name": "Deliverance Engine",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "RR",
+      "source": "ds",
+      "faction": "kortali"
+    },
+    {
+      "name": "Destroyer II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "RR",
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Dimensional Splicer",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "R",
+      "source": "base",
+      "faction": "ghost"
+    },
+    {
+      "name": "Dimensional Tear II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "YY",
+      "source": "pok",
+      "faction": "cabal"
+    },
+    {
+      "name": "Dreadnought II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "BBY",
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Duranium Armor",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "RR",
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "E-Res Siphons",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YY",
+      "source": "base",
+      "faction": "jolnar"
+    },
+    {
+      "name": "Emergency Deployment",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YYY",
+      "source": "ds",
+      "faction": "axis"
+    },
+    {
+      "name": "Emergency Mobilization",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "RR",
+      "source": "ds",
+      "faction": "celdauri"
+    },
+    {
+      "name": "Encrypted Trade Hub",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YY",
+      "source": "ds",
+      "faction": "edyn"
+    },
+    {
+      "name": "Envoy Network",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "G",
+      "source": "ds",
+      "faction": "freesystems"
+    },
+    {
+      "name": "Exotrireme II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "BBY",
+      "source": "base",
+      "faction": "sardakk"
+    },
+    {
+      "name": "Fabrication Grid",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YY",
+      "source": "ds",
+      "faction": "mortheus"
+    },
+    {
+      "name": "False Flag Operations",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "R",
+      "source": "ds",
+      "faction": "olradin"
+    },
+    {
+      "name": "Fighter II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "GB",
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Fleet Logistics",
+      "types": [
+        "PROPULSION"
+      ],
+      "requirements": "BB",
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Floating Factory II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "YY",
+      "source": "base",
+      "faction": "saar"
+    },
+    {
+      "name": "Fractal Plating",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "RR",
+      "source": "ds",
+      "faction": "mortheus"
+    },
+    {
+      "name": "Gauss Cannon II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "RY",
+      "source": "ds",
+      "faction": "mirveda"
+    },
+    {
+      "name": "Genetic Recombination",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "G",
+      "source": "pok",
+      "faction": "mahact"
+    },
+    {
+      "name": "Geosympathic Impeller",
+      "types": [
+        "PROPULSION"
+      ],
+      "requirements": "B",
+      "source": "ds",
+      "faction": "olradin"
+    },
+    {
+      "name": "Graviton Laser System",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "Y",
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Gravity Drive",
+      "types": [
+        "PROPULSION"
+      ],
+      "requirements": "B",
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Heavy Bomber II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "BG",
+      "source": "ds",
+      "faction": "lizho"
+    },
+    {
+      "name": "Hegemonic Trade Policy",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YY",
+      "source": "base",
+      "faction": "winnu"
+    },
+    {
+      "name": "Hel-Titan II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "YR",
+      "source": "pok",
+      "faction": "titans"
+    },
+    {
+      "name": "Hybrid Crystal Fighter II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "GB",
+      "source": "base",
+      "faction": "naalu"
+    },
+    {
+      "name": "Hyper Metabolism",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "GG",
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "I.I.H.Q. Modernization",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "Y",
+      "source": "pok",
+      "faction": "keleres"
+    },
+    {
+      "name": "Impactor II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "GG",
+      "source": "ds",
+      "faction": "zelian"
+    },
+    {
+      "name": "Impressment Programs",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YY",
+      "source": "ds",
+      "faction": "dihmohn"
+    },
+    {
+      "name": "Impulse Core",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YY",
+      "source": "base",
+      "faction": "yin"
+    },
+    {
+      "name": "Indoctrination Teams",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "GG",
+      "source": "ds",
+      "faction": "kyro"
+    },
+    {
+      "name": "Infantry II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "GG",
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Inheritance Systems",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YY",
+      "source": "base",
+      "faction": "l1z1x"
+    },
+    {
+      "name": "Instinct Training",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "G",
+      "source": "base",
+      "faction": "xxcha"
+    },
+    {
+      "name": "Integrated Economy",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YYY",
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Krovoz Strike Teams",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YY",
+      "source": "ds",
+      "faction": "vaden"
+    },
+    {
+      "name": "L4 Disruptors",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "Y",
+      "source": "base",
+      "faction": "letnev"
+    },
+    {
+      "name": "Lancer Dreadnought II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "BBY",
+      "source": "ds",
+      "faction": "veldyr"
+    },
+    {
+      "name": "Lazax Gate Folding",
+      "types": [
+        "PROPULSION"
+      ],
+      "requirements": "BB",
+      "source": "base",
+      "faction": "winnu"
+    },
+    {
+      "name": "Letani Warrior II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "GG",
+      "source": "base",
+      "faction": "arborec"
+    },
+    {
+      "name": "Light/Wave Deflector",
+      "types": [
+        "PROPULSION"
+      ],
+      "requirements": "BBB",
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Lightning Drives",
+      "types": [
+        "PROPULSION"
+      ],
+      "requirements": "BBB",
+      "source": "ds",
+      "faction": "gledge"
+    },
+    {
+      "name": "Local Contracts",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YY",
+      "source": "ds",
+      "faction": "nokar"
+    },
+    {
+      "name": "Magen Defense Grid",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "R",
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Magen Defense Grid Ω",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "R",
+      "source": "codex1",
+      "faction": null
+    },
+    {
+      "name": "Magen Defense Grid ΩΩ",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "R",
+      "source": "codex4",
+      "faction": null
+    },
+    {
+      "name": "Mageon Implants",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "GGG",
+      "source": "base",
+      "faction": "yssaril"
+    },
+    {
+      "name": "Magmus Reactor",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "RR",
+      "source": "base",
+      "faction": "muaat"
+    },
+    {
+      "name": "Memoria II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "GBY",
+      "source": "pok",
+      "faction": "nomad"
+    },
+    {
+      "name": "Merged Replicators",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YY",
+      "source": "ds",
+      "faction": "bentor"
+    },
+    {
+      "name": "Midas Turbine",
+      "types": [
+        "PROPULSION"
+      ],
+      "requirements": "B",
+      "source": "ds",
+      "faction": "vaden"
+    },
+    {
+      "name": "Mirror Computing",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YYY",
+      "source": "base",
+      "faction": "mentak"
+    },
+    {
+      "name": "Mycelium Ring II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "YY",
+      "source": "ds",
+      "faction": "mykomentori"
+    },
+    {
+      "name": "Networked Command",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "G",
+      "source": "ds",
+      "faction": "ghoti"
+    },
+    {
+      "name": "Neural Motivator",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": null,
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Neuroglaive",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "GGG",
+      "source": "base",
+      "faction": "naalu"
+    },
+    {
+      "name": "Non-Euclidean Shielding",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "RR",
+      "source": "base",
+      "faction": "letnev"
+    },
+    {
+      "name": "Nullification Field",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YY",
+      "source": "base",
+      "faction": "xxcha"
+    },
+    {
+      "name": "Omniscience Field",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "RRR",
+      "source": "ds",
+      "faction": "kolume"
+    },
+    {
+      "name": "Orbital Defense Grid",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "RR",
+      "source": "ds",
+      "faction": "mirveda"
+    },
+    {
+      "name": "Orion Platform II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "RY",
+      "source": "ds",
+      "faction": "gledge"
+    },
+    {
+      "name": "PDS II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "RY",
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Parallel Production",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "Y",
+      "source": "ds",
+      "faction": "ghoti"
+    },
+    {
+      "name": "Pilgrimage Beacons",
+      "types": [
+        "PROPULSION"
+      ],
+      "requirements": "BB",
+      "source": "ds",
+      "faction": "zealots"
+    },
+    {
+      "name": "Plasma Scoring",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": null,
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Pre-Fab Arcologies",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "GGG",
+      "source": "pok",
+      "faction": "naaz"
+    },
+    {
+      "name": "Predictive Intelligence",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "Y",
+      "source": "pok",
+      "faction": null
+    },
+    {
+      "name": "Production Biomes",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "GG",
+      "source": "base",
+      "faction": "hacan"
+    },
+    {
+      "name": "Prototype War Sun II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "RRRY",
+      "source": "base",
+      "faction": "muaat"
+    },
+    {
+      "name": "Psychoactive Armaments",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "GG",
+      "source": "ds",
+      "faction": "mykomentori"
+    },
+    {
+      "name": "Psychoarchaeology",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": null,
+      "source": "pok",
+      "faction": null
+    },
+    {
+      "name": "Psychographics",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "GGG",
+      "source": "ds",
+      "faction": "augers"
+    },
+    {
+      "name": "Quantum Datahub Node",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YYY",
+      "source": "base",
+      "faction": "hacan"
+    },
+    {
+      "name": "Raider II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "GRY",
+      "source": "ds",
+      "faction": "vaylerian"
+    },
+    {
+      "name": "Recursive Worm",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "Y",
+      "source": "ds",
+      "faction": "cymiae"
+    },
+    {
+      "name": "Rift Engines",
+      "types": [
+        "PROPULSION"
+      ],
+      "requirements": "B",
+      "source": "ds",
+      "faction": "axis"
+    },
+    {
+      "name": "Sabre II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "RR",
+      "source": "ds",
+      "faction": "nokar"
+    },
+    {
+      "name": "Salvage Operations",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YY",
+      "source": "base",
+      "faction": "mentak"
+    },
+    {
+      "name": "Sanctification Field",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YYY",
+      "source": "ds",
+      "faction": "zealots"
+    },
+    {
+      "name": "Sarween Tools",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": null,
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Saturn Engine II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "GYR",
+      "source": "pok",
+      "faction": "titans"
+    },
+    {
+      "name": "Scanlink Drone Network",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": null,
+      "source": "pok",
+      "faction": null
+    },
+    {
+      "name": "Scavenger Exos",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "R",
+      "source": "ds",
+      "faction": "vaylerian"
+    },
+    {
+      "name": "Seeker Drones",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YY",
+      "source": "ds",
+      "faction": "kollecc"
+    },
+    {
+      "name": "Seidr Project",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "RR",
+      "source": "ds",
+      "faction": "veldyr"
+    },
+    {
+      "name": "Self-Assembly Routines",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "R",
+      "source": "pok",
+      "faction": null
+    },
+    {
+      "name": "Sentient Datapool",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YY",
+      "source": "ds",
+      "faction": "augers"
+    },
+    {
+      "name": "Shard Volley",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "R",
+      "source": "ds",
+      "faction": "zelian"
+    },
+    {
+      "name": "Shattered Sky II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "GRY",
+      "source": "ds",
+      "faction": "khrask"
+    },
+    {
+      "name": "Shrouded Skirmishers",
+      "types": [
+        "PROPULSION"
+      ],
+      "requirements": "B",
+      "source": "ds",
+      "faction": "kollecc"
+    },
+    {
+      "name": "Sling Relay",
+      "types": [
+        "PROPULSION"
+      ],
+      "requirements": "B",
+      "source": "pok",
+      "faction": null
+    },
+    {
+      "name": "Space Dock II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "YY",
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Spark Thrusters",
+      "types": [
+        "PROPULSION"
+      ],
+      "requirements": "BB",
+      "source": "ds",
+      "faction": "lanefir"
+    },
+    {
+      "name": "Spatial Conduit Cylinders",
+      "types": [
+        "PROPULSION"
+      ],
+      "requirements": "BB",
+      "source": "base",
+      "faction": "jolnar"
+    },
+    {
+      "name": "Spec Ops II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "GG",
+      "source": "base",
+      "faction": "sol"
+    },
+    {
+      "name": "Star Dragon II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "BB",
+      "source": "ds",
+      "faction": "kjalengard"
+    },
+    {
+      "name": "Stone's Embrace",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "GG",
+      "source": "ds",
+      "faction": "khrask"
+    },
+    {
+      "name": "Strike Wing Alpha II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "RR",
+      "source": "pok",
+      "faction": "argent"
+    },
+    {
+      "name": "Super Dreadnought II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "BBY",
+      "source": "base",
+      "faction": "l1z1x"
+    },
+    {
+      "name": "Supercharge",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "R",
+      "source": "pok",
+      "faction": "naaz"
+    },
+    {
+      "name": "Tempest Drive",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "GG",
+      "source": "ds",
+      "faction": "kortali"
+    },
+    {
+      "name": "Temporal Command Suite",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "Y",
+      "source": "pok",
+      "faction": "nomad"
+    },
+    {
+      "name": "Terrafactory II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "RRRY",
+      "source": "ds",
+      "faction": "rohdhna"
+    },
+    {
+      "name": "Trade Port II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "YY",
+      "source": "ds",
+      "faction": "celdauri"
+    },
+    {
+      "name": "Transit Diodes",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "YY",
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Transparasteel Plating",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "G",
+      "source": "base",
+      "faction": "yssaril"
+    },
+    {
+      "name": "Unholy Abomination II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "GG",
+      "source": "ds",
+      "faction": "cymiae"
+    },
+    {
+      "name": "Unity Algorithm",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "GGG",
+      "source": "ds",
+      "faction": "edyn"
+    },
+    {
+      "name": "Valefar Assimilator X",
+      "types": [
+        "NONE"
+      ],
+      "requirements": null,
+      "source": "base",
+      "faction": "nekro"
+    },
+    {
+      "name": "Valefar Assimilator Y",
+      "types": [
+        "NONE"
+      ],
+      "requirements": null,
+      "source": "base",
+      "faction": "nekro"
+    },
+    {
+      "name": "Valkyrie Particle Weave",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "RR",
+      "source": "base",
+      "faction": "sardakk"
+    },
+    {
+      "name": "Vector Programs",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "Y",
+      "source": "ds",
+      "faction": "kyro"
+    },
+    {
+      "name": "Voidflare Warden II",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "BRY",
+      "source": "ds",
+      "faction": "nivyn"
+    },
+    {
+      "name": "Voidwake Missiles",
+      "types": [
+        "CYBERNETIC"
+      ],
+      "requirements": "Y",
+      "source": "ds",
+      "faction": "nivyn"
+    },
+    {
+      "name": "Voidwatch",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "G",
+      "source": "pok",
+      "faction": "empyrean"
+    },
+    {
+      "name": "Vortex",
+      "types": [
+        "WARFARE"
+      ],
+      "requirements": "R",
+      "source": "pok",
+      "faction": "cabal"
+    },
+    {
+      "name": "War Song Implants",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "GGG",
+      "source": "ds",
+      "faction": "ghemina"
+    },
+    {
+      "name": "War Sun",
+      "types": [
+        "UNITUPGRADE"
+      ],
+      "requirements": "RRRY",
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "Wormhole Generator",
+      "types": [
+        "PROPULSION"
+      ],
+      "requirements": "BB",
+      "source": "base",
+      "faction": "ghost"
+    },
+    {
+      "name": "Wraith Engine",
+      "types": [
+        "PROPULSION"
+      ],
+      "requirements": "BB",
+      "source": "ds",
+      "faction": "lizho"
+    },
+    {
+      "name": "X-89 Bacterial Weapon",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "GGG",
+      "source": "base",
+      "faction": null
+    },
+    {
+      "name": "X-89 Bacterial Weapon Ω",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "GGG",
+      "source": "codex1",
+      "faction": null
+    },
+    {
+      "name": "X-89 Bacterial Weapon ΩΩ",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "GGG",
+      "source": "codex4",
+      "faction": null
+    },
+    {
+      "name": "Yin Spinner Omega",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "GG",
+      "source": "base",
+      "faction": "yin"
+    },
+    {
+      "name": "Zhrgar Stimulants",
+      "types": [
+        "BIOTIC"
+      ],
+      "requirements": "G",
+      "source": "ds",
+      "faction": "kjalengard"
+    }
+  ]
+}

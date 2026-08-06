@@ -397,16 +397,26 @@ def _bullet_text(body: str) -> str:
 
 # --- family 2: Faction Technologies (canonical for faction techs) -----------
 
-# `{{Tech|colour}} '''Name:''' card text<blockquote>Prerequisites: {{Tech|c}}</blockquote>`
-# The LEADING {{Tech|colour}} is the card's own colour, not a prerequisite — only
-# the blockquote's calls are prerequisites. This is the inverse of the colour
-# pages, where the badge is trailing and carries `w=`.
-_RE_FACTION_TECH = re.compile(
-    r"\{\{Tech\|(?P<color>\w+)\}\}\s*'''\s*(?P<name>[^:']+?)\s*:?\s*'''\s*:?"
-    r"(?P<rest>.*?)(?=\{\{Tech\|\w+\}\}\s*'''|\Z)",
-    re.S,
+# A faction-tech entry is a BOLDED NAME ending in a colon. Its colour badge may
+# sit just before the bold (`{{Tech|c}} '''Name:'''`, the common form), inside
+# the bold (`'''{{Tech|c}} Name:'''`, e.g. Genetic Recombination), or be absent
+# entirely (a colourless faction tech, e.g. Nekro's Valefar Assimilator X/Y).
+# Anchoring on the badge alone (the previous approach) both dropped the badgeless
+# techs AND silently merged the badge-inside ones into the prior tech's text.
+# We split on entry starts instead, then read each entry's own body.
+_RE_FACTION_ENTRY = re.compile(
+    r"(?:\{\{Tech\|(?P<pre>\w+)\}\}\s*)?"          # badge before the bold
+    r"'''\s*(?:\{\{Tech\|(?P<inner>\w+)\}\}\s*)?"  # or badge inside the bold
+    r"(?P<name>[^:'{}\n]+?)\s*(?P<colon>:?)\s*'''"  # bold name, colon optional
 )
+# A bold is a tech-name entry when it ends in a colon (the common marker) OR is
+# tagged by a colour badge. Card-text bolds ('''Sustain Damage''') have neither,
+# so this keeps them out while still catching colon-less named techs like
+# Council Keleres' "I.I.H.Q. Modernization" (badge before, no colon).
 _RE_PREREQ_BLOCK = re.compile(r"Prerequisites?\s*:(?P<p>.*?)(?:</blockquote>|\Z)", re.S | re.I)
+
+# Bolded-colon phrases that are page furniture, not tech names.
+_FACTION_ENTRY_NOISE = frozenset({"Type", "See Also"})
 
 
 def parse_faction_techs(wikitext: str) -> tuple[list[dict], dict[str, str]]:
@@ -438,20 +448,42 @@ def parse_faction_techs(wikitext: str) -> tuple[list[dict], dict[str, str]]:
     return techs, faction_set
 
 
+def _is_faction_entry(m) -> bool:
+    """A regex hit is a real tech entry, not card-text noise.
+
+    A tech name is marked by a trailing colon OR a colour badge; card-text bolds
+    have neither. A pure-Ω hit (the "Ω:" revision marker inside a card's text) and
+    known furniture ("Type") are excluded so they never become entries — and,
+    critically, never become slice boundaries that truncate a real entry's text.
+    """
+    name = clean_text(m.group("name"))
+    if not name or name in _FACTION_ENTRY_NOISE or name.replace(_OMEGA, "").strip() == "":
+        return False
+    return bool(m.group("colon") or m.group("pre") or m.group("inner"))
+
+
 def _faction_techs_in(body: str, faction: str, edition: str) -> list[dict]:
     out = []
-    for m in _RE_FACTION_TECH.finditer(body):
-        color = m.group("color").lower()
-        if color not in TECH_COLORS:
-            continue
+    # Keep only real entry starts BEFORE slicing: a noise hit left in the list
+    # would still bound the previous entry's body and truncate its text.
+    starts = [m for m in _RE_FACTION_ENTRY.finditer(body) if _is_faction_entry(m)]
+    for i, m in enumerate(starts):
         name = clean_text(m.group("name"))
-        rest = m.group("rest")
+        # Colour: the badge before the bold, else inside it, else None (a genuine
+        # colourless faction tech). A stray non-colour arg is treated as no badge.
+        raw_color = m.group("pre") or m.group("inner")
+        color = raw_color.lower() if raw_color else None
+        if color is not None and color not in TECH_COLORS:
+            color = None
+        # This entry's body runs to the next entry start (so a following entry's
+        # leading badge never leaks into this one's text — the merge bug).
+        stop = starts[i + 1].start() if i + 1 < len(starts) else len(body)
+        rest = body[m.end():stop]
         card_edition = find_edition(rest) or edition
         if card_edition in EXCLUDED_EDITIONS:
             continue
         pm = _RE_PREREQ_BLOCK.search(rest)
         prereqs = parse_prereqs(pm.group("p")) if pm else []
-        # Card text is everything before the Prerequisites blockquote.
         text = clean_text(rest[: pm.start()] if pm else rest)
         if not text:
             raise IngestError(f"no card text for faction tech {name!r} ({faction})")
@@ -728,9 +760,13 @@ def parse_ds_units(wikitext: str) -> list[dict]:
         heading = heading_name(sect_title)
         if not heading or heading in SKIP_SECTIONS:
             continue
-        # Heading is "The Celdauri Trade Confederation ([[Space Dock]])".
+        # A real faction-unit section heads "Faction ([[Unit]])". Sections with no
+        # unit parenthetical are page furniture (e.g. a "Unit Upgrade Reference"
+        # legend) — skip them, or their legend rows become junk "Level 0" records.
         um = re.search(r"\(([^)]+)\)\s*$", heading)
-        unit = slugify(clean_text(um.group(1))) if um else "unknown"
+        if not um:
+            continue
+        unit = slugify(clean_text(um.group(1)))
         faction = clean_text(re.sub(r"\s*\([^)]*\)\s*$", "", heading))
         for table in _RE_TABLE.findall(body):
             rec = _ds_unit_from_table(table, unit, faction)
@@ -745,12 +781,21 @@ def _ds_unit_from_table(table: str, unit: str, faction: str) -> dict | None:
     data = [r for r in rows if len(r) >= 2 and clean_text(r[0]).lower() != "name"]
     if not data:
         return None
-    row = data[0]
+    # A DS faction unit lists its level-I base unit (Prerequisites: None) and its
+    # level-II researchable UPGRADE. Only the upgrade is a technology, so take the
+    # "II" row; fall back to the last row (the upgrade is listed after the base).
+    row = next(
+        (r for r in data if clean_text(r[0]).strip().rstrip("Ω ").endswith("II")),
+        data[-1],
+    )
     name = clean_text(re.sub(r"\(\[\[[^\]]+\]\]\)", "", row[0]))
     ability = clean_text(row[1]) if len(row) > 1 else ""
     if not name:
         return None
-    prereqs = parse_prereqs(row[2]) if len(row) > 2 else parse_prereqs(table)
+    # Prerequisites are the row's LAST cell (the "Prerequisites" column). Column
+    # count varies per unit (some rows carry cost/combat/move/capacity numbers
+    # between name and abilities), so read the last cell, not a fixed index.
+    prereqs = parse_prereqs(row[-1]) if len(row) > 2 else []
     text = f"{name} is a {unit.replace('_', ' ')} unit upgrade (Discordant Stars)."
     if ability:
         text += " " + ability.rstrip(".") + "."
@@ -947,7 +992,7 @@ def build_corpus(fetch) -> dict:
                 "carry set='discordant_stars'."
             ),
         },
-        "technologies": sorted(records, key=lambda r: (r["color"], r["name"])),
+        "technologies": sorted(records, key=lambda r: (r["color"] or "", r["name"])),
     }
 
 
@@ -981,7 +1026,8 @@ def validate(records: list[dict]) -> None:
     for r in records:
         if r["set"] not in VALID_SETS:
             problems.append(f"{r['name']!r}: unexpected set {r['set']!r}")
-        if r["color"] not in VALID_COLORS:
+        # color may be None: a genuine colourless faction tech (Valefar Assimilator).
+        if r["color"] is not None and r["color"] not in VALID_COLORS:
             problems.append(f"{r['name']!r}: unexpected color {r['color']!r}")
         if not r["text"].strip():
             problems.append(f"{r['name']!r}: empty text")

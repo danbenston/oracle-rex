@@ -16,17 +16,33 @@
 > captured now so the corpus is ingested once. No new tab, no new job type.
 >
 > **Branch:** `epic/technology-corpus` off `main`.
-> **Status: Phases 0–1 DONE (2026-07-16). Phases 2–6 remain.**
+> **Status: Phases 0–2 DONE (2026-07-16). Phases 3–6 remain.**
 >
 > Landed: `scripts/ingest_tech.py` (5 page-family parsers + assembler +
 > validation), the vendored corpus `core/data/source/tech/ti_technologies.json`
-> (156 techs: base 60, pok 21, keleres 2, codex 4, discordant_stars 69; 43 unit
-> upgrades), 11 committed wikitext fixtures under
-> `core/tests/fixtures/tech_wiki/`, and 23 offline tests in
-> `core/tests/test_tech_ingest.py`. The corpus regenerates deterministically from
-> the fixtures. **Not yet started:** index integration (Phase 3), Rules Q&A
-> wiring (Phase 4), the LRR chunk-101 fix (Phase 5), evals (Phase 6). The corpus
-> exists but nothing reads it yet — it is not in the retrieval index.
+> (**158 techs**: base 62, pok 22, keleres 2, codex 4, discordant_stars 68; 42
+> unit upgrades), 11 committed wikitext fixtures under
+> `core/tests/fixtures/tech_wiki/`, and offline tests
+> (`core/tests/test_tech_ingest.py`). The corpus regenerates deterministically.
+>
+> **Phase 2 (accuracy audit) DONE via automated cross-check** against an
+> independent second source — the AsyncTI4 bot's tech data, vendored at
+> `core/tests/fixtures/tech_crosscheck/` and checked by
+> `core/tests/test_tech_crosscheck.py`. Because AsyncTI4 encodes prerequisite
+> *colours* independently, this validates prereqs/colours corpus-wide, not by
+> spot-check. Result: **0 prerequisite mismatches, 0 colour mismatches**, full
+> name reconciliation (4 documented singular/plural spelling variants). The
+> cross-check found and we fixed **5 real bugs**: dropped colourless faction
+> techs (Valefar Assimilator X/Y), a dropped badge-inside tech (Genetic
+> Recombination), dropped Council Keleres techs (colon-less names), a junk
+> "Level 0" record, and DS unit upgrades captured at level I instead of the
+> researchable level II (with their prerequisites). What this did NOT audit:
+> verbatim card *text* (the reference carries text but we don't diff it) and DS
+> unit *stats* (still text-only).
+>
+> **Not yet started:** index integration (Phase 3), Rules Q&A wiring (Phase 4),
+> the LRR chunk-101 fix (Phase 5), evals (Phase 6). The corpus exists but nothing
+> reads it yet — it is not in the retrieval index.
 
 ---
 

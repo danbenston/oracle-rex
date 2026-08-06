@@ -2,7 +2,7 @@
   "provenance": {
     "source": "Twilight Imperium 4E technology cards, transcribed via the TI4 Fandom wiki",
     "source_url": "https://twilight-imperium.fandom.com/wiki/Technology",
-    "retrieved": "2026-07-16",
+    "retrieved": "2026-08-06",
     "pages": [
       "Biotic Technologies",
       "Cybernetic Technologies",
@@ -24,6 +24,32 @@
     "unofficial_note": "Discordant Stars is a fan-made expansion, not FFG-published; its entries carry set='discordant_stars'."
   },
   "technologies": [
+    {
+      "id": "valefar_assimilator_x",
+      "name": "Valefar Assimilator X",
+      "base_name": "Valefar Assimilator X",
+      "color": null,
+      "prerequisites": [],
+      "set": "base",
+      "faction": "The Nekro Virus",
+      "exhaustible": false,
+      "text": "When you would gain another players technology using 1 of your faction ability, you may place the \"X\" assimilator token on a faction technology owned by that player instead. While that token is on a technology, this card gains that technology's text. You cannot place an assimilator token on technology that already has an assimilator token.",
+      "starting_for": [],
+      "unit_upgrade": null
+    },
+    {
+      "id": "valefar_assimilator_y",
+      "name": "Valefar Assimilator Y",
+      "base_name": "Valefar Assimilator Y",
+      "color": null,
+      "prerequisites": [],
+      "set": "base",
+      "faction": "The Nekro Virus",
+      "exhaustible": false,
+      "text": "When you would gain another players technology using 1 of your faction ability, you may place the \"Y\" assimilator token on a faction technology owned by that player instead. While that token is on a technology, this card gains that technology's text. You cannot place an assimilator token on technology that already has an assimilator token.",
+      "starting_for": [],
+      "unit_upgrade": null
+    },
     {
       "id": "applied_biothermics",
       "name": "Applied Biothermics",
@@ -133,6 +159,21 @@
       "faction": "The Free Systems Compact",
       "exhaustible": false,
       "text": "At the start of the agenda phase, you may choose and exhaust 1 cultural, 1 hazardous, and 1 industrial planet. When you cast 1 or more votes, if you exhaust at least 1 cultural, 1 hazardous, and 1 industrial planet to cast votes, you may cast 4 additional votes.",
+      "starting_for": [],
+      "unit_upgrade": null
+    },
+    {
+      "id": "genetic_recombination",
+      "name": "Genetic Recombination",
+      "base_name": "Genetic Recombination",
+      "color": "biotic",
+      "prerequisites": [
+        "biotic"
+      ],
+      "set": "pok",
+      "faction": "The Mahact Gene Sorcerers",
+      "exhaustible": false,
+      "text": "You may exhaust this card before a player casts votes; that player must cast at least 1 vote for an outcome of your choice or remove 1 token from their fleet pool and return it to their reinforcements",
       "starting_for": [],
       "unit_upgrade": null
     },
@@ -1477,15 +1518,19 @@
       }
     },
     {
-      "id": "aegis_i",
-      "name": "Aegis I",
-      "base_name": "Aegis I",
+      "id": "aegis_ii",
+      "name": "Aegis II",
+      "base_name": "Aegis II",
       "color": "unit_upgrade",
-      "prerequisites": [],
+      "prerequisites": [
+        "propulsion",
+        "propulsion",
+        "cybernetic"
+      ],
       "set": "discordant_stars",
       "faction": "The Dih-Mohn Flotilla",
       "exhaustible": false,
-      "text": "Aegis I is a dreadnought unit upgrade (Discordant Stars). 4.",
+      "text": "Aegis II is a dreadnought unit upgrade (Discordant Stars). 4.",
       "starting_for": [],
       "unit_upgrade": {
         "unit": "dreadnought",
@@ -1493,15 +1538,18 @@
       }
     },
     {
-      "id": "blockade_runner_i",
-      "name": "Blockade Runner I",
-      "base_name": "Blockade Runner I",
+      "id": "blockade_runner_ii",
+      "name": "Blockade Runner II",
+      "base_name": "Blockade Runner II",
       "color": "unit_upgrade",
-      "prerequisites": [],
+      "prerequisites": [
+        "warfare",
+        "warfare"
+      ],
       "set": "discordant_stars",
       "faction": "The Tnelis Syndicate",
       "exhaustible": false,
-      "text": "Blockade Runner I is a destroyer unit upgrade (Discordant Stars). 1.",
+      "text": "Blockade Runner II is a destroyer unit upgrade (Discordant Stars). 1.",
       "starting_for": [],
       "unit_upgrade": {
         "unit": "destroyer",
@@ -1532,15 +1580,19 @@
       }
     },
     {
-      "id": "chitin_hulk_i",
-      "name": "Chitin Hulk I",
-      "base_name": "Chitin Hulk I",
+      "id": "chitin_hulk_ii",
+      "name": "Chitin Hulk II",
+      "base_name": "Chitin Hulk II",
       "color": "unit_upgrade",
-      "prerequisites": [],
+      "prerequisites": [
+        "propulsion",
+        "propulsion",
+        "cybernetic"
+      ],
       "set": "discordant_stars",
       "faction": "The Cheiran Hordes",
       "exhaustible": false,
-      "text": "Chitin Hulk I is a dreadnought unit upgrade (Discordant Stars). 4.",
+      "text": "Chitin Hulk II is a dreadnought unit upgrade (Discordant Stars). 4.",
       "starting_for": [],
       "unit_upgrade": {
         "unit": "dreadnought",
@@ -1548,15 +1600,18 @@
       }
     },
     {
-      "id": "combat_transport_i",
-      "name": "Combat Transport I",
-      "base_name": "Combat Transport I",
+      "id": "combat_transport_ii",
+      "name": "Combat Transport II",
+      "base_name": "Combat Transport II",
       "color": "unit_upgrade",
-      "prerequisites": [],
+      "prerequisites": [
+        "propulsion",
+        "propulsion"
+      ],
       "set": "discordant_stars",
       "faction": "The Ghemina Raiders",
       "exhaustible": false,
-      "text": "Combat Transport I is a carrier unit upgrade (Discordant Stars). 3.",
+      "text": "Combat Transport II is a carrier unit upgrade (Discordant Stars). 3.",
       "starting_for": [],
       "unit_upgrade": {
         "unit": "carrier",
@@ -1564,15 +1619,18 @@
       }
     },
     {
-      "id": "corsair_i",
-      "name": "Corsair I",
-      "base_name": "Corsair I",
+      "id": "corsair_ii",
+      "name": "Corsair II",
+      "base_name": "Corsair II",
       "color": "unit_upgrade",
-      "prerequisites": [],
+      "prerequisites": [
+        "biotic",
+        "propulsion"
+      ],
       "set": "discordant_stars",
       "faction": "The Florzen Profiteers",
       "exhaustible": false,
-      "text": "Corsair I is a fighter unit upgrade (Discordant Stars). 1 (x2).",
+      "text": "Corsair II is a fighter unit upgrade (Discordant Stars). 1 (x2).",
       "starting_for": [],
       "unit_upgrade": {
         "unit": "fighter",
@@ -1757,15 +1815,18 @@
       }
     },
     {
-      "id": "gauss_cannon_i",
-      "name": "Gauss Cannon I",
-      "base_name": "Gauss Cannon I",
+      "id": "gauss_cannon_ii",
+      "name": "Gauss Cannon II",
+      "base_name": "Gauss Cannon II",
       "color": "unit_upgrade",
-      "prerequisites": [],
+      "prerequisites": [
+        "warfare",
+        "cybernetic"
+      ],
       "set": "discordant_stars",
       "faction": "The Mirveda Protectorate",
       "exhaustible": false,
-      "text": "Gauss Cannon I is a pds unit upgrade (Discordant Stars). -.",
+      "text": "Gauss Cannon II is a pds unit upgrade (Discordant Stars). -.",
       "starting_for": [],
       "unit_upgrade": {
         "unit": "pds",
@@ -1773,15 +1834,18 @@
       }
     },
     {
-      "id": "heavy_bomber_i",
-      "name": "Heavy Bomber I",
-      "base_name": "Heavy Bomber I",
+      "id": "heavy_bomber_ii",
+      "name": "Heavy Bomber II",
+      "base_name": "Heavy Bomber II",
       "color": "unit_upgrade",
-      "prerequisites": [],
+      "prerequisites": [
+        "biotic",
+        "propulsion"
+      ],
       "set": "discordant_stars",
       "faction": "The Li-Zho Dynasty",
       "exhaustible": false,
-      "text": "Heavy Bomber I is a fighter unit upgrade (Discordant Stars). 1 (x2).",
+      "text": "Heavy Bomber II is a fighter unit upgrade (Discordant Stars). 1 (x2).",
       "starting_for": [],
       "unit_upgrade": {
         "unit": "fighter",
@@ -1830,15 +1894,18 @@
       }
     },
     {
-      "id": "impactor_i",
-      "name": "Impactor I",
-      "base_name": "Impactor I",
+      "id": "impactor_ii",
+      "name": "Impactor II",
+      "base_name": "Impactor II",
       "color": "unit_upgrade",
-      "prerequisites": [],
+      "prerequisites": [
+        "biotic",
+        "biotic"
+      ],
       "set": "discordant_stars",
       "faction": "The Zelian Purifier",
       "exhaustible": false,
-      "text": "Impactor I is a infantry unit upgrade (Discordant Stars). 1 (x2).",
+      "text": "Impactor II is a infantry unit upgrade (Discordant Stars). 1 (x2).",
       "starting_for": [],
       "unit_upgrade": {
         "unit": "infantry",
@@ -1866,15 +1933,19 @@
       }
     },
     {
-      "id": "lancer_dreadnought_i",
-      "name": "Lancer Dreadnought I",
-      "base_name": "Lancer Dreadnought I",
+      "id": "lancer_dreadnought_ii",
+      "name": "Lancer Dreadnought II",
+      "base_name": "Lancer Dreadnought II",
       "color": "unit_upgrade",
-      "prerequisites": [],
+      "prerequisites": [
+        "propulsion",
+        "propulsion",
+        "cybernetic"
+      ],
       "set": "discordant_stars",
       "faction": "The Veldyr Sovereignty",
       "exhaustible": false,
-      "text": "Lancer Dreadnought I is a dreadnought unit upgrade (Discordant Stars). 4.",
+      "text": "Lancer Dreadnought II is a dreadnought unit upgrade (Discordant Stars). 4.",
       "starting_for": [],
       "unit_upgrade": {
         "unit": "dreadnought",
@@ -1902,22 +1973,6 @@
       }
     },
     {
-      "id": "level_0",
-      "name": "Level 0",
-      "base_name": "Level 0",
-      "color": "unit_upgrade",
-      "prerequisites": [],
-      "set": "discordant_stars",
-      "faction": "Discordant Stars Unit Upgrade Reference",
-      "exhaustible": false,
-      "text": "Level 0 is a unknown unit upgrade (Discordant Stars). Level 1.",
-      "starting_for": [],
-      "unit_upgrade": {
-        "unit": "unknown",
-        "abilities": []
-      }
-    },
-    {
       "id": "memoria_ii",
       "name": "Memoria II",
       "base_name": "Memoria II",
@@ -1941,15 +1996,18 @@
       }
     },
     {
-      "id": "mycelium_ring_i",
-      "name": "Mycelium Ring I",
-      "base_name": "Mycelium Ring I",
+      "id": "mycelium_ring_ii",
+      "name": "Mycelium Ring II",
+      "base_name": "Mycelium Ring II",
       "color": "unit_upgrade",
-      "prerequisites": [],
+      "prerequisites": [
+        "cybernetic",
+        "cybernetic"
+      ],
       "set": "discordant_stars",
       "faction": "The Myko-Mentori",
       "exhaustible": false,
-      "text": "Mycelium Ring I is a space dock unit upgrade (Discordant Stars). Planetary Shield.",
+      "text": "Mycelium Ring II is a space dock unit upgrade (Discordant Stars). Planetary Shield.",
       "starting_for": [],
       "unit_upgrade": {
         "unit": "space_dock",
@@ -1957,15 +2015,18 @@
       }
     },
     {
-      "id": "orion_platform_i",
-      "name": "Orion Platform I",
-      "base_name": "Orion Platform I",
+      "id": "orion_platform_ii",
+      "name": "Orion Platform II",
+      "base_name": "Orion Platform II",
       "color": "unit_upgrade",
-      "prerequisites": [],
+      "prerequisites": [
+        "warfare",
+        "cybernetic"
+      ],
       "set": "discordant_stars",
       "faction": "The GLEdge Union",
       "exhaustible": false,
-      "text": "Orion Platform I is a pds unit upgrade (Discordant Stars). Planetary Shield.",
+      "text": "Orion Platform II is a pds unit upgrade (Discordant Stars). Planetary Shield.",
       "starting_for": [],
       "unit_upgrade": {
         "unit": "pds",
@@ -2018,15 +2079,19 @@
       }
     },
     {
-      "id": "raider_i",
-      "name": "Raider I",
-      "base_name": "Raider I",
+      "id": "raider_ii",
+      "name": "Raider II",
+      "base_name": "Raider II",
       "color": "unit_upgrade",
-      "prerequisites": [],
+      "prerequisites": [
+        "warfare",
+        "cybernetic",
+        "biotic"
+      ],
       "set": "discordant_stars",
       "faction": "The Vaylerian Scourge",
       "exhaustible": false,
-      "text": "Raider I is a cruiser unit upgrade (Discordant Stars). 2.",
+      "text": "Raider II is a cruiser unit upgrade (Discordant Stars). 2.",
       "starting_for": [],
       "unit_upgrade": {
         "unit": "cruiser",
@@ -2034,15 +2099,18 @@
       }
     },
     {
-      "id": "sabre_i",
-      "name": "Sabre I",
-      "base_name": "Sabre I",
+      "id": "sabre_ii",
+      "name": "Sabre II",
+      "base_name": "Sabre II",
       "color": "unit_upgrade",
-      "prerequisites": [],
+      "prerequisites": [
+        "warfare",
+        "warfare"
+      ],
       "set": "discordant_stars",
       "faction": "The Nokar Sellships",
       "exhaustible": false,
-      "text": "Sabre I is a destroyer unit upgrade (Discordant Stars). 1.",
+      "text": "Sabre II is a destroyer unit upgrade (Discordant Stars). 1.",
       "starting_for": [],
       "unit_upgrade": {
         "unit": "destroyer",
@@ -2076,15 +2144,19 @@
       }
     },
     {
-      "id": "shattered_sky_i",
-      "name": "Shattered Sky I",
-      "base_name": "Shattered Sky I",
+      "id": "shattered_sky_ii",
+      "name": "Shattered Sky II",
+      "base_name": "Shattered Sky II",
       "color": "unit_upgrade",
-      "prerequisites": [],
+      "prerequisites": [
+        "warfare",
+        "cybernetic",
+        "biotic"
+      ],
       "set": "discordant_stars",
       "faction": "The L'tokk Khrask",
       "exhaustible": false,
-      "text": "Shattered Sky I is a cruiser unit upgrade (Discordant Stars). 2.",
+      "text": "Shattered Sky II is a cruiser unit upgrade (Discordant Stars). 2.",
       "starting_for": [],
       "unit_upgrade": {
         "unit": "cruiser",
@@ -2131,15 +2203,18 @@
       }
     },
     {
-      "id": "star_dragon_i",
-      "name": "Star Dragon I",
-      "base_name": "Star Dragon I",
+      "id": "star_dragon_ii",
+      "name": "Star Dragon II",
+      "base_name": "Star Dragon II",
       "color": "unit_upgrade",
-      "prerequisites": [],
+      "prerequisites": [
+        "propulsion",
+        "propulsion"
+      ],
       "set": "discordant_stars",
       "faction": "The Berserkers of Kjalengard",
       "exhaustible": false,
-      "text": "Star Dragon I is a carrier unit upgrade (Discordant Stars). 3.",
+      "text": "Star Dragon II is a carrier unit upgrade (Discordant Stars). 3.",
       "starting_for": [],
       "unit_upgrade": {
         "unit": "carrier",
@@ -2196,15 +2271,20 @@
       }
     },
     {
-      "id": "terrafactory_i",
-      "name": "Terrafactory I",
-      "base_name": "Terrafactory I",
+      "id": "terrafactory_ii",
+      "name": "Terrafactory II",
+      "base_name": "Terrafactory II",
       "color": "unit_upgrade",
-      "prerequisites": [],
+      "prerequisites": [
+        "cybernetic",
+        "warfare",
+        "warfare",
+        "warfare"
+      ],
       "set": "discordant_stars",
       "faction": "Roh'Dhna Mechatronics",
       "exhaustible": false,
-      "text": "Terrafactory I is a war sun unit upgrade (Discordant Stars). -.",
+      "text": "Terrafactory II is a war sun unit upgrade (Discordant Stars). 12.",
       "starting_for": [],
       "unit_upgrade": {
         "unit": "war_sun",
@@ -2212,15 +2292,18 @@
       }
     },
     {
-      "id": "trade_port_i",
-      "name": "Trade Port I",
-      "base_name": "Trade Port I",
+      "id": "trade_port_ii",
+      "name": "Trade Port II",
+      "base_name": "Trade Port II",
       "color": "unit_upgrade",
-      "prerequisites": [],
+      "prerequisites": [
+        "cybernetic",
+        "cybernetic"
+      ],
       "set": "discordant_stars",
       "faction": "The Celdauri Trade Confederation",
       "exhaustible": false,
-      "text": "Trade Port I is a space dock unit upgrade (Discordant Stars). Anti-Fighter Barrage 6 (x2).",
+      "text": "Trade Port II is a space dock unit upgrade (Discordant Stars). Anti-Fighter Barrage 6 (x2).",
       "starting_for": [],
       "unit_upgrade": {
         "unit": "space_dock",
@@ -2228,15 +2311,18 @@
       }
     },
     {
-      "id": "unholy_abomination_i",
-      "name": "Unholy Abomination I",
-      "base_name": "Unholy Abomination I",
+      "id": "unholy_abomination_ii",
+      "name": "Unholy Abomination II",
+      "base_name": "Unholy Abomination II",
       "color": "unit_upgrade",
-      "prerequisites": [],
+      "prerequisites": [
+        "biotic",
+        "biotic"
+      ],
       "set": "discordant_stars",
       "faction": "The Savages of Cymiae",
       "exhaustible": false,
-      "text": "Unholy Abomination I is a infantry unit upgrade (Discordant Stars). 1.",
+      "text": "Unholy Abomination II is a infantry unit upgrade (Discordant Stars). 1.",
       "starting_for": [],
       "unit_upgrade": {
         "unit": "infantry",
@@ -2244,15 +2330,19 @@
       }
     },
     {
-      "id": "voidflare_warden_i",
-      "name": "Voidflare Warden I",
-      "base_name": "Voidflare Warden I",
+      "id": "voidflare_warden_ii",
+      "name": "Voidflare Warden II",
+      "base_name": "Voidflare Warden II",
       "color": "unit_upgrade",
-      "prerequisites": [],
+      "prerequisites": [
+        "propulsion",
+        "cybernetic",
+        "warfare"
+      ],
       "set": "discordant_stars",
       "faction": "The Nivyn Star Kings",
       "exhaustible": false,
-      "text": "Voidflare Warden I is a mech unit upgrade (Discordant Stars). 2.",
+      "text": "Voidflare Warden II is a mech unit upgrade (Discordant Stars). 2.",
       "starting_for": [],
       "unit_upgrade": {
         "unit": "mech",
