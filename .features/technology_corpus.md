@@ -16,7 +16,22 @@
 > captured now so the corpus is ingested once. No new tab, no new job type.
 >
 > **Branch:** `epic/technology-corpus` off `main`.
-> **Status: Phases 0–3 DONE (2026-07-16). Phases 4–6 remain.**
+> **Status: Phases 0–4 DONE (2026-07-16). Phases 5–6 remain.**
+>
+> **Phase 4 (Rules Q&A citation polish) DONE.** Prompt bumped to `rules_chat_v4`:
+> the reference block now tags technology cards distinctly (`[Gravity Drive]
+> (technology card)`) and the model is told a card name is a citable identifier
+> alongside a rule number. `RuleCitation.rule_id` accepts a tech name; `.display_label()`
+> shows a bare name for tech, `LRR 58.4` for a rule. Passages now carry `kind`
+> end-to-end (backend `_retrieve_rules_passages` → zod `rulePassageSchema` →
+> `RuleCitations.tsx`), which drives the chip label (bare card name, no "LRR"
+> prefix) and a source-aware attribution line. The out-of-corpus copy in the
+> prompt AND the frontend ungrounded note was corrected: it no longer claims
+> "Discordant Stars content is out of reference" (DS *technology* is now in
+> corpus) — it points at what genuinely remains absent (faction abilities,
+> leaders, promissory notes). Verified end-to-end against the real index; unit
+> tests cover tech-citation validation, display labels, the prompt block, and the
+> frontend chip rendering.
 >
 > **Phase 3 (index integration) DONE.** `builder.build_index` now takes a list of
 > `Source`s; the LRR and tech corpora share ONE index (`core/data/index/ti_fts.sqlite3`,

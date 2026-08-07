@@ -75,14 +75,24 @@ class RulesPromptTests(SimpleTestCase):
     def test_grounded_prompt_includes_reference_block(self):
         msgs = rules_chat.build_messages("Can I retreat?", PASSAGES)
         text = "\n".join(m.content for m in msgs)
-        self.assertIn("RULES REFERENCE", text)
+        self.assertIn("REFERENCE", text)
         self.assertIn("78.7", text)
         self.assertIn("grounded", msgs[0].content)
+
+    def test_grounded_prompt_tags_technology_passages(self):
+        # A tech passage must render distinctly so the model knows a card name is
+        # a citable identifier, not just a rule number.
+        tech = [{"rule_id": "Gravity Drive", "topic": "Gravity Drive",
+                 "text": "Apply +1 to move.", "kind": "technology"}]
+        msgs = rules_chat.build_messages("What does Gravity Drive do?", tech)
+        text = "\n".join(m.content for m in msgs)
+        self.assertIn("[Gravity Drive]", text)
+        self.assertIn("technology card", text)
 
     def test_recall_prompt_has_no_reference_block(self):
         msgs = rules_chat.build_messages("Can I retreat?", None)
         text = "\n".join(m.content for m in msgs)
-        self.assertNotIn("RULES REFERENCE", text)
+        self.assertNotIn("REFERENCE", text)
         # The question is passed through as the final human turn.
         self.assertEqual(msgs[-1].content, "Can I retreat?")
 
@@ -165,6 +175,24 @@ class RulesRagServiceTests(SimpleTestCase):
         passages = [{"rule_id": "58.4", "topic": "Movement", "text": "x"}]
         result = _run(answer, passages)
         self.assertEqual({c.rule_id for c in result.answer.citations}, {"58.4"})
+
+    def test_technology_name_citation_validates(self):
+        # A tech card name is a valid citation when that tech was retrieved — the
+        # validation is set-membership on rule_id, so names work like rule numbers.
+        answer = RulesAnswer(
+            answer="Gravity Drive applies +1 to move during a tactical action.",
+            citations=[RuleCitation(rule_id="Gravity Drive", relevance="the card asked about")],
+            grounded=False,
+        )
+        passages = [{"rule_id": "Gravity Drive", "topic": "Gravity Drive",
+                     "text": "Apply +1 to move.", "kind": "technology"}]
+        result = _run(answer, passages)
+        self.assertEqual({c.rule_id for c in result.answer.citations}, {"Gravity Drive"})
+        self.assertTrue(result.answer.grounded)
+
+    def test_display_label_distinguishes_rule_from_tech(self):
+        self.assertEqual(RuleCitation(rule_id="58.4").display_label(), "LRR 58.4")
+        self.assertEqual(RuleCitation(rule_id="Gravity Drive").display_label(), "Gravity Drive")
 
     def test_fallback_answer_is_ungrounded(self):
         with patch.object(config, "RULES_RAG_ENABLED", True), \

@@ -182,7 +182,7 @@ class TestJobEndpoints(TestCase):
         job = AIJob.objects.get(pk=body["job_id"])
         self.assertEqual(job.feature_type, AIJob.FeatureType.RULES)
         self.assertEqual(job.model_name, "gpt-5.6-terra")
-        self.assertEqual(job.prompt_version, "rules_chat_v3")
+        self.assertEqual(job.prompt_version, "rules_chat_v4")
 
         # Key is encrypted into the enqueue arg, and never stored on the row.
         mock_enqueue.assert_called_once()
