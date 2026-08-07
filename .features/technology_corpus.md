@@ -16,7 +16,19 @@
 > captured now so the corpus is ingested once. No new tab, no new job type.
 >
 > **Branch:** `epic/technology-corpus` off `main`.
-> **Status: Phases 0–4 DONE (2026-07-16). Phases 5–6 remain.**
+> **Status: Phases 0–5 DONE. Phase 6 remains.**
+>
+> **Phase 5 (LRR chunk-101 fix) DONE.** The LRR's back-of-book index + FAQ had
+> been swept into the last topic chunk ("Wormholes", topic 101), ballooning it to
+> ~44k chars of glossary entries that named dozens of techs/rules — a false-positive
+> BM25 magnet for exactly the tech questions Phase 3/4 added. Fixed with a single
+> shared `_strip_trailing_index` sanitizer in `scripts/ingest_lrr.py`, applied both
+> at ingest time (so a future re-ingest with the PDF stays clean) and to the
+> committed `lrr_rules.json` right now (the PDF isn't local) — same code, so they
+> can't diverge. Chunk 101: 44,164 → 86 chars. Verified: "plasma scoring" and
+> "dreadnought II" no longer return the Wormholes chunk at all (the real tech is #1);
+> LRR recall floors still pass. Guarded by tests: no chunk contains the index
+> preamble, no chunk is pathologically large, and the sanitizer is idempotent/targeted.
 >
 > **Phase 4 (Rules Q&A citation polish) DONE.** Prompt bumped to `rules_chat_v4`:
 > the reference block now tags technology cards distinctly (`[Gravity Drive]

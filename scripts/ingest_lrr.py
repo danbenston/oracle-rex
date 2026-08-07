@@ -96,6 +96,24 @@ def _normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+# The LRR's back-of-book INDEX (and the FAQ that follows it) come after the last
+# alphabetical topic with no heading the column parser latches onto, so their
+# text gets swept into the final topic's intro (topic 101, "Wormholes"). Left in,
+# that one chunk balloons to ~44k chars of glossary entries — which name dozens of
+# techs and rules and so become false-positive BM25 matches for exactly the tech
+# questions the tech corpus now serves. The index opens with a fixed preamble;
+# truncate any chunk's text there. Idempotent, and applied at ingest time so a
+# re-run stays clean.
+_INDEX_PREAMBLE = re.compile(
+    r"\s*This index refers to paragraph numbers\b.*", re.S | re.I
+)
+
+
+def _strip_trailing_index(text: str) -> str:
+    """Drop the back-of-book index/FAQ if it was appended to a topic's text."""
+    return _INDEX_PREAMBLE.sub("", text).strip()
+
+
 def _column_rows(page, split: float):
     """Return [(left_rows, right_rows)] where each rows entry is a list of words
     (dicts with text/x0/x1/top) grouped into one visual line, in reading order.
@@ -300,7 +318,7 @@ def _split_related(body: str) -> list[str]:
 def _to_chunks(topics: list[Topic]) -> list[dict]:
     chunks = []
     for t in topics:
-        intro = _normalize(" ".join(t.intro_parts))
+        intro = _strip_trailing_index(_normalize(" ".join(t.intro_parts)))
         chunks.append({
             "rule_id": t.num,
             "topic": t.name,
@@ -310,7 +328,7 @@ def _to_chunks(topics: list[Topic]) -> list[dict]:
             "related": _dedupe(t.related),
         })
         for rule_id in t.rule_order:
-            body = _normalize(" ".join(t.rules[rule_id]))
+            body = _strip_trailing_index(_normalize(" ".join(t.rules[rule_id])))
             if not body:
                 # A number printed alone whose body was claimed by an inline
                 # marker on the next line (the PDF's own layout is faithful — the
