@@ -16,7 +16,21 @@
 > captured now so the corpus is ingested once. No new tab, no new job type.
 >
 > **Branch:** `epic/technology-corpus` off `main`.
-> **Status: Phases 0–5 DONE. Phase 6 remains.**
+> **Status: ALL PHASES DONE (0–6). Ready to PR into `main`.**
+>
+> **Phase 6 (evals) DONE.** Added a tech retrieval golden set
+> (`core/data/eval/tech_golden.json`, 20 cases across colour/faction/DS/unit-upgrade/
+> omega/prereq questions), each empirically verified to retrieve its expected tech
+> (the draft caught a factually wrong Sarween Tools case). The Tier A deterministic
+> eval (`test_tech_retrieval.py`) now runs recall@5/@8 and MRR against it on the
+> COMBINED index with floors (observed 1.0/1.0/1.0; floors 0.90/0.95/0.85), plus
+> golden-set integrity. The existing LRR-recall-on-combined-index guard stays. Tier
+> B (promptfoo) now consumes BOTH golden sets — `build_promptfoo_rules_cases.py`
+> generates all 54 cases, and `cited_rules` set-membership already handles tech
+> names. Fixed a delimiter bug found in the process: expected-id joining used
+> spaces, which shredded multi-word tech names ("Gravity Drive"); switched both the
+> generator and the assert to a pipe delimiter (verified directly, since promptfoo
+> itself is BYOK/opt-in and unrunnable here). Full backend suite green (221).
 >
 > **Phase 5 (LRR chunk-101 fix) DONE.** The LRR's back-of-book index + FAQ had
 > been swept into the last topic chunk ("Wormholes", topic 101), ballooning it to

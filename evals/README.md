@@ -171,20 +171,25 @@ can check **pipeline facts, not just text**:
 - **Nothing runs automatically or on someone else's dime.** No per-commit CI, no
   runs on user/demo traffic.
 
-## Cases come from the golden set (one question source)
+## Cases come from the golden sets (curated question sources)
 
-`cases/rules.yaml` is **generated** from `core/data/eval/rules_golden.json` — the
-single curated question list shared with the Tier A retrieval eval. Do not edit
-`rules.yaml` by hand; edit the golden set and regenerate:
+`cases/rules.yaml` is **generated** from two curated golden sets shared with the
+Tier A retrieval evals:
+
+- `core/data/eval/rules_golden.json` — LRR rules questions -> rule ids.
+- `core/data/eval/tech_golden.json` — technology questions -> tech card names.
+
+Do not edit `rules.yaml` by hand; edit the golden set(s) and regenerate:
 
 ```powershell
 python scripts/build_promptfoo_rules_cases.py
 ```
 
-Each generated case carries the `question` and its `expected_rule_ids`; the
-`cited_rules` assert in `defaultTest` uses those to check the answer cited the
-right rule. Adding a question in one place (the golden set) updates both the
-retrieval eval and this answer eval.
+Each generated case carries the `question` and its `expected_rule_ids` (a rule id
+or a tech card name); the `cited_rules` assert in `defaultTest` uses those to
+check the answer cited the right thing. Because that assert is set-membership on
+`rule_id`, tech card names work exactly like rule numbers. Adding a question in
+one place (a golden set) updates both the retrieval eval and this answer eval.
 
 ## Baselines & regression discipline
 
