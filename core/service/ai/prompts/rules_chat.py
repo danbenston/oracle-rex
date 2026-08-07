@@ -2,19 +2,27 @@
 
 Two modes, selected by whether retrieved passages are supplied:
 
-* **Grounded (rules_chat_v3)** — the default once RAG is enabled. Relevant Living
-  Rules Reference passages are rendered as a delimited, rule-numbered block and
-  the model is told to answer *from those passages* and cite the rule numbers it
-  used. If the passages don't cover the question (e.g. Discordant Stars content,
-  which is out of corpus), it says so and answers from general knowledge with
-  ``grounded=false`` instead of faking a citation.
+* **Grounded (rules_chat_v4)** — the default once RAG is enabled. Relevant
+  passages — Living Rules Reference rules (tagged by rule number) and Twilight
+  Imperium technology cards (tagged by card name) — are rendered as a delimited
+  block, and the model answers *from those passages*, citing the bracketed
+  identifier it used. If the passages don't cover the question (e.g. faction
+  abilities, leaders, or promissory notes, which are out of corpus), it says so
+  and answers from general knowledge with ``grounded=false`` instead of faking a
+  citation.
 * **Pre-RAG (rules_chat_v2)** — no passages supplied; the model answers from
   recall, as before. Kept so ``RULES_RAG_ENABLED=0`` is a one-flag rollback.
+
+v4 (from v3): the reference block now also carries technology card text (the tech
+corpus was added to the retrieval index), so a card name is a valid citation
+alongside a rule number, and the out-of-corpus examples are narrowed to what is
+genuinely still absent (faction abilities/leaders/promissory notes) now that
+technology — including Discordant Stars technology — is in the reference.
 """
 
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 
-PROMPT_VERSION = "rules_chat_v3"
+PROMPT_VERSION = "rules_chat_v4"
 
 _SYSTEM_BASE = (
     "You are Oracle Rex, a chatbot that answers rules questions about the board "
@@ -25,15 +33,17 @@ _SYSTEM_BASE = (
 
 # Appended in grounded mode: the answer-from-passages contract.
 _SYSTEM_GROUNDED = (
-    " You are given a RULES REFERENCE block containing numbered passages from the "
-    "official Living Rules Reference (LRR). Answer from those passages. In "
-    "'citations', list the rule numbers (rule_id) you actually relied on, taken "
-    "verbatim from the block — never cite a rule number that is not in the block, "
-    "and never invent rule text. Set 'grounded' to true when your answer is "
-    "supported by the passages. If the passages do not cover the question (for "
-    "example, Discordant Stars faction content is not in the LRR), say so plainly, "
-    "answer from general knowledge, set 'grounded' to false, and leave 'citations' "
-    "empty rather than citing an unrelated rule."
+    " You are given a REFERENCE block of passages: rules from the official Living "
+    "Rules Reference (LRR), each tagged with its rule number, and Twilight Imperium "
+    "technology cards, each tagged with the card name. Answer from those passages. "
+    "In 'citations', list the identifiers in [brackets] you actually relied on — a "
+    "rule number like 58.4 for a rule, or a card name like Gravity Drive for a "
+    "technology card — taken verbatim from the block. Never cite an identifier that "
+    "is not in the block, and never invent rule or card text. Set 'grounded' to true "
+    "when your answer is supported by the passages. If the passages do not cover the "
+    "question (for example, faction abilities, leaders, and promissory notes are not "
+    "in the reference), say so plainly, answer from general knowledge, set 'grounded' "
+    "to false, and leave 'citations' empty rather than citing an unrelated passage."
 )
 
 # Appended in pre-RAG mode.
@@ -60,12 +70,20 @@ _EXAMPLE_A_RECALL = (
 
 
 def _render_passages(passages) -> str:
-    """Render retrieved passages as a delimited, rule-numbered reference block."""
-    lines = ["=== RULES REFERENCE (cite these rule numbers) ==="]
+    """Render retrieved passages as a delimited reference block.
+
+    Rules and technology cards are tagged distinctly so the model knows a card
+    name (not just a rule number) is a citable identifier.
+    """
+    lines = ["=== REFERENCE (cite the identifier in [brackets]) ==="]
     for p in passages:
-        topic = p.get("topic", "")
-        lines.append(f"[{p.get('rule_id', '')}] {topic}\n{p.get('text', '').strip()}")
-    lines.append("=== END RULES REFERENCE ===")
+        rule_id = p.get("rule_id", "")
+        if p.get("kind") == "technology":
+            header = f"[{rule_id}] (technology card)"
+        else:
+            header = f"[{rule_id}] {p.get('topic', '')}"
+        lines.append(f"{header}\n{p.get('text', '').strip()}")
+    lines.append("=== END REFERENCE ===")
     return "\n\n".join(lines)
 
 

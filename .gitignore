@@ -21,8 +21,8 @@ env/
 # Stray root npm lockfile (the real one lives in frontend/)
 /package-lock.json
 
-# LRR FTS5 retrieval index — a build artifact rebuilt from the committed
-# lrr_rules.json by `manage.py build_rules_index` (like collectstatic). Not committed.
+# FTS5 retrieval index (rules + technology) — a build artifact rebuilt from the
+# committed corpora by `manage.py build_rules_index` (like collectstatic). Not committed.
 core/data/index/
 
 # Living Rules Reference source PDF (Asmodee/FFG IP — never committed). The

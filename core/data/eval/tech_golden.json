@@ -1,0 +1,223 @@
+{
+  "description": "Golden retrieval set for technology questions in the grounded Rules Q&A feature. Each case maps a real tech question to the technology card name(s) that answer it (verified against core/data/source/tech/ti_technologies.json). Run by the Tier A retrieval eval (recall@k / MRR, deterministic, free, in CI) against the COMBINED rules+tech index, so a tech chunk must surface even competing with 600 LRR chunks. expected_rule_ids are the tech card names; recall@k credits a hit when any expected id is in the top k.",
+  "source_version": "2026-08-06",
+  "cases": [
+    {
+      "id": "gravity-drive-effect",
+      "question": "what does gravity drive do",
+      "expected_rule_ids": [
+        "Gravity Drive"
+      ],
+      "tags": [
+        "color",
+        "effect"
+      ]
+    },
+    {
+      "id": "neural-motivator-effect",
+      "question": "what does the neural motivator technology do",
+      "expected_rule_ids": [
+        "Neural Motivator"
+      ],
+      "tags": [
+        "color",
+        "effect"
+      ]
+    },
+    {
+      "id": "hyper-metabolism-effect",
+      "question": "what does hyper metabolism do",
+      "expected_rule_ids": [
+        "Hyper Metabolism"
+      ],
+      "tags": [
+        "color",
+        "effect"
+      ]
+    },
+    {
+      "id": "fleet-logistics-prereqs",
+      "question": "what are the prerequisites for fleet logistics",
+      "expected_rule_ids": [
+        "Fleet Logistics"
+      ],
+      "tags": [
+        "prereq"
+      ]
+    },
+    {
+      "id": "carrier-2-stats",
+      "question": "what is the cost and capacity of carrier II",
+      "expected_rule_ids": [
+        "Carrier II"
+      ],
+      "tags": [
+        "unit-upgrade",
+        "stats"
+      ]
+    },
+    {
+      "id": "fighter-2-combat",
+      "question": "what combat value does fighter II have",
+      "expected_rule_ids": [
+        "Fighter II"
+      ],
+      "tags": [
+        "unit-upgrade",
+        "stats"
+      ]
+    },
+    {
+      "id": "dreadnought-2-cost",
+      "question": "how much does dreadnought II cost",
+      "expected_rule_ids": [
+        "Dreadnought II"
+      ],
+      "tags": [
+        "unit-upgrade",
+        "stats"
+      ]
+    },
+    {
+      "id": "destroyer-2-afb",
+      "question": "what does destroyer II do with anti-fighter barrage",
+      "expected_rule_ids": [
+        "Destroyer II"
+      ],
+      "tags": [
+        "unit-upgrade"
+      ]
+    },
+    {
+      "id": "plasma-scoring-effect",
+      "question": "what does plasma scoring do",
+      "expected_rule_ids": [
+        "Plasma Scoring"
+      ],
+      "tags": [
+        "color",
+        "effect"
+      ]
+    },
+    {
+      "id": "antimass-deflectors-effect",
+      "question": "what does antimass deflectors do",
+      "expected_rule_ids": [
+        "Antimass Deflectors"
+      ],
+      "tags": [
+        "color",
+        "effect"
+      ]
+    },
+    {
+      "id": "valefar-assimilator",
+      "question": "what does the nekro virus valefar assimilator do",
+      "expected_rule_ids": [
+        "Valefar Assimilator X"
+      ],
+      "tags": [
+        "faction"
+      ]
+    },
+    {
+      "id": "rift-engines-ds",
+      "question": "what does rift engines do",
+      "expected_rule_ids": [
+        "Rift Engines"
+      ],
+      "tags": [
+        "discordant",
+        "faction"
+      ]
+    },
+    {
+      "id": "emergency-deployment-ds",
+      "question": "what does emergency deployment do",
+      "expected_rule_ids": [
+        "Emergency Deployment"
+      ],
+      "tags": [
+        "discordant",
+        "faction"
+      ]
+    },
+    {
+      "id": "magen-omega",
+      "question": "what does magen defense grid omega do",
+      "expected_rule_ids": [
+        "Magen Defense Grid Ω"
+      ],
+      "tags": [
+        "omega",
+        "color"
+      ]
+    },
+    {
+      "id": "duranium-armor-effect",
+      "question": "what does duranium armor do",
+      "expected_rule_ids": [
+        "Duranium Armor"
+      ],
+      "tags": [
+        "color",
+        "effect"
+      ]
+    },
+    {
+      "id": "assault-cannon-effect",
+      "question": "what does assault cannon do",
+      "expected_rule_ids": [
+        "Assault Cannon"
+      ],
+      "tags": [
+        "color",
+        "effect"
+      ]
+    },
+    {
+      "id": "light-wave-deflector-effect",
+      "question": "what does light wave deflector do",
+      "expected_rule_ids": [
+        "Light/Wave Deflector"
+      ],
+      "tags": [
+        "color",
+        "effect"
+      ]
+    },
+    {
+      "id": "prototype-war-sun",
+      "question": "what does the muaat prototype war sun upgrade do",
+      "expected_rule_ids": [
+        "Prototype War Sun II"
+      ],
+      "tags": [
+        "faction",
+        "unit-upgrade"
+      ]
+    },
+    {
+      "id": "dark-energy-tap-effect",
+      "question": "what does dark energy tap do",
+      "expected_rule_ids": [
+        "Dark Energy Tap"
+      ],
+      "tags": [
+        "color",
+        "effect"
+      ]
+    },
+    {
+      "id": "saturn-engine-titans",
+      "question": "what does saturn engine do for the titans of ul",
+      "expected_rule_ids": [
+        "Saturn Engine II"
+      ],
+      "tags": [
+        "faction",
+        "unit-upgrade"
+      ]
+    }
+  ]
+}

@@ -177,7 +177,13 @@ def _retrieve_rules_passages(question: str) -> List[Dict[str, Any]]:
         logger.warning("Rules retrieval unavailable; answering ungrounded: %s", exc)
         return []
     return [
-        {"rule_id": h.rule_id, "topic": h.topic, "text": h.text, "score": round(h.score, 3)}
+        {
+            "rule_id": h.rule_id,
+            "topic": h.topic,
+            "text": h.text,
+            "kind": h.kind,  # "rule"/"topic_intro"/"technology" — drives citation rendering
+            "score": round(h.score, 3),
+        }
         for h in hits
     ]
 

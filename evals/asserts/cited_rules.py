@@ -30,15 +30,16 @@ def _pass(reason: str) -> dict:
 
 
 def _expected_ids(raw) -> list:
-    """Parse expected rule ids from a promptfoo var.
+    """Parse expected identifiers (rule ids or tech card names) from a promptfoo var.
 
-    The generator passes a space/comma-joined string (promptfoo would otherwise
-    expand a list var into multiple test cases), but accept a real list too so
-    the assert is robust to either shape.
+    The generator passes a PIPE-joined string (promptfoo would otherwise expand a
+    list var into multiple test cases). A pipe, not a space, because tech card
+    names contain spaces ("Gravity Drive") — so we split only on '|', never on
+    whitespace. A real list is accepted too, so the assert is robust to either shape.
     """
     if isinstance(raw, (list, tuple)):
         return [str(x).strip() for x in raw if str(x).strip()]
-    return [t for t in str(raw or "").replace(",", " ").split() if t]
+    return [t.strip() for t in str(raw or "").split("|") if t.strip()]
 
 
 def _as_bool(raw, default: bool = True) -> bool:

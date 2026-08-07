@@ -36,12 +36,39 @@ describe('RuleCitations', () => {
         passages={passages}
       />,
     )
-    expect(screen.getByText('Cited rules')).toBeInTheDocument()
+    expect(screen.getByText('Cited references')).toBeInTheDocument()
     expect(
       screen.getByRole('button', { name: /LRR 78\.7 · Space Combat/ }),
     ).toBeInTheDocument()
     expect(screen.getByText('needs an eligible system')).toBeInTheDocument()
     expect(screen.getByText(/Living Rules Reference 2\.0/)).toBeInTheDocument()
+  })
+
+  it('labels a technology citation by card name and attributes it to tech', () => {
+    const techPassage: RulePassage[] = [
+      {
+        rule_id: 'Gravity Drive',
+        topic: 'Gravity Drive',
+        text: 'Apply +1 to the move value of 1 of your ships.',
+        kind: 'technology',
+      },
+    ]
+    render(
+      <RuleCitations
+        answer={answer({
+          grounded: true,
+          citations: [{ rule_id: 'Gravity Drive', relevance: 'the card asked about' }],
+        })}
+        passages={techPassage}
+      />,
+    )
+    // Bare card name, no "LRR" prefix.
+    const chip = screen.getByRole('button', { name: 'Gravity Drive' })
+    expect(chip).toBeInTheDocument()
+    expect(screen.queryByText(/LRR Gravity Drive/)).not.toBeInTheDocument()
+    expect(screen.getByText(/technology card text/)).toBeInTheDocument()
+    fireEvent.click(chip)
+    expect(screen.getByText(/Apply \+1 to the move value/)).toBeInTheDocument()
   })
 
   it('expands and collapses the exact rule text on click', () => {
@@ -68,7 +95,7 @@ describe('RuleCitations', () => {
   it('shows an ungrounded note (and no citations) when not grounded', () => {
     render(<RuleCitations answer={answer({ grounded: false })} passages={[]} />)
     expect(screen.getByText(/general knowledge/i)).toBeInTheDocument()
-    expect(screen.queryByText('Cited rules')).not.toBeInTheDocument()
+    expect(screen.queryByText('Cited references')).not.toBeInTheDocument()
   })
 
   it('disables a citation that has no matching passage text', () => {

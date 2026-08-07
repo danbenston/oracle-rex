@@ -180,7 +180,7 @@ RULES_RETRIEVAL_K = int(os.environ.get("RULES_RETRIEVAL_K", "8"))
 # Bump the version when a prompt's wording changes materially; this seeds the
 # optional prompt-versioning feature without extra plumbing.
 PROMPT_VERSIONS = {
-    "rules": "rules_chat_v3",
+    "rules": "rules_chat_v4",
     "strategy": "strategic_plan_v1",
     "move": "tactical_move_v1",
     "tac_calc": "tactical_calculator_v3",
@@ -192,7 +192,7 @@ def prompt_version_for(feature_type: str) -> str:
     if feature_type == "rules":
         # The rules prompt has two forms; stamp the one actually used so a job's
         # provenance is honest about whether it was grounded.
-        return "rules_chat_v3" if RULES_RAG_ENABLED else "rules_chat_v2"
+        return "rules_chat_v4" if RULES_RAG_ENABLED else "rules_chat_v2"
     return PROMPT_VERSIONS.get(feature_type, "")
 
 

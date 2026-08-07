@@ -23,7 +23,7 @@ from pathlib import Path
 
 from django.test import SimpleTestCase
 
-from core.service.rules_index import SOURCE_PATH, build_index, retrieve
+from core.service.rules_index import SOURCE_PATH, build_index, lrr_source, retrieve
 
 _DATA_DIR = SOURCE_PATH.parents[2]  # .../core/data
 GOLDEN_PATH = _DATA_DIR / "eval" / "rules_golden.json"
@@ -43,8 +43,11 @@ class RulesRetrievalEvalTests(SimpleTestCase):
     def setUpClass(cls):
         super().setUpClass()
         cls._tmp = tempfile.mkdtemp(prefix="rules-eval-")
-        cls.index_path = Path(cls._tmp) / "lrr_fts.sqlite3"
-        build_index(SOURCE_PATH, cls.index_path)
+        cls.index_path = Path(cls._tmp) / "ti_fts.sqlite3"
+        # LRR-only index on purpose: this is the pure retrieval-quality gate over
+        # the LRR corpus and aliases. The combined (rules + tech) index is
+        # exercised separately in test_tech_retrieval.py.
+        build_index([lrr_source()], cls.index_path)
 
         golden = json.loads(GOLDEN_PATH.read_text(encoding="utf-8"))
         cls.cases = golden["cases"]
@@ -94,6 +97,46 @@ class RulesRetrievalEvalTests(SimpleTestCase):
     def test_case_ids_unique(self):
         ids = [c["id"] for c in self.cases]
         self.assertEqual(len(ids), len(set(ids)), "duplicate golden case ids")
+
+    # --- corpus integrity: no back-of-book index leaked in (Phase 5) -------
+
+    def test_no_chunk_contains_the_back_of_book_index(self):
+        # The LRR's index + FAQ once got swept into the last topic chunk
+        # ("Wormholes"), ballooning it to ~44k chars whose glossary entries name
+        # dozens of techs/rules and so falsely matched tech questions. Guard that
+        # it stays stripped (both here and on any future re-ingest).
+        corpus = json.loads(SOURCE_PATH.read_text(encoding="utf-8"))
+        offenders = [
+            c["rule_id"] for c in corpus["chunks"]
+            if "this index refers to paragraph numbers" in c["text"].lower()
+        ]
+        self.assertEqual(offenders, [], f"index preamble leaked into chunks: {offenders}")
+
+    def test_no_chunk_is_pathologically_large(self):
+        # A chunk far larger than a real rule is the signature of swept-in
+        # non-rule text (the index/FAQ). Real chunks top out ~1.3k chars.
+        corpus = json.loads(SOURCE_PATH.read_text(encoding="utf-8"))
+        oversized = [
+            (c["rule_id"], len(c["text"])) for c in corpus["chunks"]
+            if len(c["text"]) > 3000
+        ]
+        self.assertEqual(oversized, [], f"suspiciously large chunks: {oversized}")
+
+    def test_strip_trailing_index_is_idempotent_and_targeted(self):
+        # The shared sanitizer used by both the ingest and the committed-JSON
+        # cleanup: it cuts at the index preamble and leaves ordinary text alone.
+        import sys
+        # SOURCE_PATH = <root>/core/data/source/lrr/lrr_rules.json -> root is parents[4].
+        sys.path.insert(0, str(SOURCE_PATH.parents[4] / "scripts"))
+        from ingest_lrr import _strip_trailing_index
+
+        ordinary = "Some systems contain wormholes."
+        self.assertEqual(_strip_trailing_index(ordinary), ordinary)
+        swept = ordinary + " This index refers to paragraph numbers instead of page. abilities, 1.0 ..."
+        self.assertEqual(_strip_trailing_index(swept), ordinary)
+        self.assertEqual(  # idempotent
+            _strip_trailing_index(_strip_trailing_index(swept)), ordinary
+        )
 
     # --- retrieval quality floors -----------------------------------------
 

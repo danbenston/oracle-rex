@@ -45,6 +45,10 @@ export const rulePassageSchema = z
     rule_id: z.string(),
     topic: z.string().default(''),
     text: z.string().default(''),
+    // "rule" / "topic_intro" from the LRR, "technology" from the tech corpus.
+    // Drives how the citation chip is labeled and attributed. Optional so older
+    // payloads (and hand-built fixtures) without it are treated as non-tech.
+    kind: z.string().optional(),
     score: z.number().optional(),
   })
   .loose()
